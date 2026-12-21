@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "skills": {
+    "frontend-design": {
+      "source": "cline/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cline/skills.git",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "skillFolderHash": "7dec82e650e900956b272b4a846dfb4ccebb1941",
+      "installedAt": "2026-12-21T12:11:56.087Z",
+      "updatedAt": "2026-12-21T12:11:56.087Z"
+    }
+  },
+  "dismissed": {}
+}

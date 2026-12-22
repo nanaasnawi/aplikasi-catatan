@@ -3,12 +3,13 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
-import { Mail, Lock } from 'lucide-react'
+import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
 
 export default function LoginPage() {
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -75,12 +76,19 @@ export default function LoginPage() {
                 <Lock className="absolute left-3.5 top-3.5 text-gray-400 h-5 w-5" />
                 <input
                   required
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-gray-50"
+                  className="w-full pl-10 pr-10 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-gray-50"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-3.5 text-gray-400 hover:text-gray-600"
+                >
+                  {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
+                </button>
               </div>
             </div>
 
@@ -102,7 +110,7 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <LogInIcon size={18} strokeWidth={2} />
+                  <LogIn size={18} strokeWidth={2} />
                   Masuk
                 </>
               )}
@@ -121,21 +129,5 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
-  )
-}
-
-function LogInIcon({ size, strokeWidth }: { size: number; strokeWidth: number }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className={`w-${size} h-${size}`}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M22 12l-7-7-7 7" />
-    </svg>
   )
 }

@@ -2,7 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
-  let response = NextResponse.next({
+  const response = NextResponse.next({
     request: {
       headers: request.headers,
     },
@@ -35,7 +35,8 @@ export async function middleware(request: NextRequest) {
     if (
       request.nextUrl.pathname.startsWith('/dashboard') ||
       request.nextUrl.pathname.startsWith('/add') ||
-      request.nextUrl.pathname.startsWith('/expenses')
+      request.nextUrl.pathname.startsWith('/expenses') ||
+      request.nextUrl.pathname.startsWith('/settings')
     ) {
       const url = new URL('/login', request.url)
       url.searchParams.set('redirectTo', request.nextUrl.pathname)

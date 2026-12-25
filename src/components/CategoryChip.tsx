@@ -1,20 +1,12 @@
 'use client'
 
+import { cn } from '@/lib/utils'
+
 interface CategoryChipProps {
   value: string
   selected: string
   onSelect: (value: string) => void
 }
-
-const CATEGORIES = [
-  'Makan',
-  'Transport',
-  'Tagihan',
-  'Belanja',
-  'Hiburan',
-  'Kesehatan',
-  'Lainnya',
-]
 
 export default function CategoryChip({ value, selected, onSelect }: CategoryChipProps) {
   const isActive = selected === value
@@ -22,11 +14,12 @@ export default function CategoryChip({ value, selected, onSelect }: CategoryChip
   return (
     <button
       onClick={() => onSelect(value)}
-      className={`category-chip px-4 py-2 rounded-lg text-sm font-medium border transition ${
+      className={cn(
+        'category-chip px-4 py-2 rounded-lg text-sm font-medium border transition',
         isActive
-          ? ''
-          : 'border-gray-200 bg-white text-gray-700 hover:border-indigo-200 hover:text-indigo-600'
-      }`}
+          ? 'bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-900/20 dark:text-indigo-400 dark:border-indigo-800'
+          : 'border-border bg-background text-text-muted hover:border-indigo-200 hover:text-indigo-600 dark:border-border dark:bg-surface dark:text-text-light dark:hover:border-indigo-500',
+      )}
     >
       {value}
     </button>

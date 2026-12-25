@@ -1,0 +1,20 @@
+{
+  "name": "KasKita — Catatan Pengeluaran",
+  "short_name": "KasKita",
+  "description": "Catat pengeluaran harian dengan bukti pembayaran gambar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "id",
+  "categories": ["finance", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
